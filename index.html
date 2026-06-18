@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrador | Landing regreso a clases</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f3f6fb;--card:#fff;--text:#07142f;--muted:#62708a;--primary:#4bb0f3;--primary-dark:#2b3790;--line:rgba(7,20,47,.12);--danger:#d93052;--ok:#16a267;--shadow:0 18px 60px rgba(20,36,78,.12);--radius:24px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.admin-shell{display:grid;grid-template-columns:360px minmax(460px,1fr) 520px;min-height:100vh}.admin-sidebar{padding:24px;border-right:1px solid var(--line);background:#fff;position:sticky;top:0;height:100vh;overflow:auto}.admin-title{margin:0;font-size:1.65rem;line-height:1.08;font-weight:950;letter-spacing:-.04em}.admin-subtitle{margin:8px 0 24px;color:var(--muted);line-height:1.45}.admin-panel{padding:18px;border:1px solid var(--line);background:#f7f9fd;border-radius:var(--radius);margin-bottom:18px}.admin-panel h2{margin:0 0 14px;font-size:1rem}.admin-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;font-weight:900;box-shadow:0 6px 18px rgba(7,20,47,.05);transition:.18s}.admin-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(7,20,47,.1)}.admin-btn--primary{background:linear-gradient(135deg,var(--primary),#79caff);border-color:transparent;color:#fff}.admin-btn--danger{color:var(--danger)}.admin-btn--success{color:var(--ok)}.admin-btn--small{padding:8px 10px;border-radius:12px;font-size:.82rem}.admin-list{display:grid;gap:10px}.admin-block-item{width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px}.admin-block-item strong{display:block;font-size:.92rem}.admin-block-item span{display:block;margin-top:3px;color:var(--muted);font-size:.78rem}.admin-block-item.is-active{border-color:var(--primary);box-shadow:0 0 0 4px rgba(75,176,243,.14)}.admin-block-item.is-disabled{opacity:.55}.admin-main{padding:0;min-width:0}.admin-topbar{position:sticky;top:0;z-index:5;padding:16px 24px;background:rgba(243,246,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.admin-topbar__hint{margin:0 0 12px;color:var(--muted);line-height:1.45}.admin-actions{display:flex;flex-wrap:wrap;gap:10px}.admin-editor{padding:24px}.admin-editor-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.admin-editor-card h1{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.04em}.admin-editor-note{margin:0 0 20px;color:var(--muted);font-size:.92rem;line-height:1.5}.admin-field{display:grid;gap:8px;margin-bottom:16px}.admin-field label{font-weight:900}.admin-field small{color:var(--muted);line-height:1.4}.admin-field input,.admin-field textarea,.admin-field select{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--text);outline:none}.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(75,176,243,.13)}.admin-field textarea{min-height:110px;resize:vertical}.admin-field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-toggle{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#f8fbff;margin-bottom:16px;font-weight:900}.admin-toggle input{width:20px;height:20px}.admin-help{background:#eef7ff;border:1px solid rgba(75,176,243,.25);border-radius:18px;padding:14px;margin-bottom:18px;color:#263756;line-height:1.5}.admin-code{display:grid;gap:8px;background:#07142f;color:#fff;border-radius:16px;padding:14px;margin:14px 0 18px}.admin-code textarea{width:100%;min-height:80px;border:0;border-radius:12px;background:#101d3c;color:#fff;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}.admin-mini-list{display:grid;gap:12px}.admin-mini-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfcff}.admin-mini-card h3{margin:0 0 12px;font-size:.95rem}.admin-preview{border-left:1px solid var(--line);background:#e9eef7;position:sticky;top:0;height:100vh;display:grid;grid-template-rows:auto 1fr}.admin-preview-head{display:flex;gap:16px;align-items:flex-start;padding:20px;border-bottom:1px solid var(--line);background:#fff}.admin-preview-head strong{font-weight:950}.admin-preview-head p{margin:0;color:var(--muted);line-height:1.45}.admin-preview iframe{width:100%;height:100%;border:0;background:#f4f7fb}.admin-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#07142f;color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 16px 48px rgba(7,20,47,.25);opacity:0;pointer-events:none;transition:.2s;z-index:99}.admin-toast.is-visible{opacity:1;transform:translateX(-50%) translateY(0)}.admin-divider{height:1px;background:var(--line);margin:22px 0}.admin-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef7ff;color:var(--primary-dark);font-size:.76rem;font-weight:900;margin-left:8px}.admin-publish-box{margin-top:14px;padding:14px;border:1px dashed rgba(43,55,144,.3);border-radius:18px;color:var(--muted);line-height:1.45;background:#fff}.admin-publish-box strong{display:block;color:var(--text);margin-bottom:4px}@media(max-width:1280px){.admin-shell{grid-template-columns:320px 1fr}.admin-preview{display:none}}@media(max-width:820px){.admin-shell{display:block}.admin-sidebar{position:relative;height:auto}.admin-field-row{grid-template-columns:1fr}.admin-actions{display:grid;grid-template-columns:1fr}.admin-btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <h1 class="admin-title">Administrador de landing</h1>
+      <p class="admin-subtitle">El diseño base ya viene armado. Aquí solo ajustas banners, carruseles, tamaños y orden de secciones.</p>
+
+      <div class="admin-panel">
+        <h2>Agregar sección variable</h2>
+        <div class="admin-add-grid">
+          <button class="admin-btn" data-add="carousel">+ Carrusel</button>
+          <button class="admin-btn" data-add="banner">+ Banner</button>
+          <button class="admin-btn" data-add="splitBanners">+ 2 banners</button>
+          <button class="admin-btn" data-add="checklist">+ Checklist</button>
+          <button class="admin-btn" data-add="categories">+ Categorías</button>
+          <button class="admin-btn" data-add="cta">+ CTA</button>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Orden de la página</h2>
+        <p class="admin-topbar__hint">Arrastra los bloques o usa Subir/Bajar. Lo primero aparece arriba en la landing.</p>
+        <div id="blockList" class="admin-list"></div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <p class="admin-topbar__hint">Los cambios se guardan para vista previa en este navegador. Para producción puedes exportar, copiar o guardar directo sobre un archivo local conectado.</p>
+        <div class="admin-actions">
+          <button id="savePreviewBtn" class="admin-btn admin-btn--primary">Guardar vista previa</button>
+          <button id="refreshPreviewBtn" class="admin-btn">Actualizar preview</button>
+          <button id="exportBtn" class="admin-btn">Exportar landing-config.js</button>
+          <button id="copyBtn" class="admin-btn">Copiar configuración</button>
+          <button id="importBtn" class="admin-btn">Importar</button>
+          <button id="connectFileBtn" class="admin-btn admin-btn--success">Conectar archivo público</button>
+          <button id="saveConnectedBtn" class="admin-btn admin-btn--success">Guardar directo</button>
+          <button id="resetBtn" class="admin-btn admin-btn--danger">Restaurar</button>
+        </div>
+        <input id="importInput" type="file" accept=".js,.json" hidden>
+      </div>
+
+      <section class="admin-editor">
+        <div class="admin-editor-card">
+          <h1 id="editorTitle">Cargando editor...</h1>
+          <p id="editorNote" class="admin-editor-note"></p>
+          <form id="editorForm"></form>
+        </div>
+      </section>
+    </main>
+
+    <aside class="admin-preview">
+      <div class="admin-preview-head">
+        <strong>Vista previa</strong>
+        <p>El carrusel automático del sitio puede no renderizar aquí. Verás un placeholder con SKUs para validar contenido.</p>
+      </div>
+      <iframe id="previewFrame" src="about:blank" title="Vista previa de landing"></iframe>
+    </aside>
+  </div>
+  <div id="toast" class="admin-toast"></div>
+  <script>
+/*
+  CONFIGURACIÓN EDITABLE DE LA LANDING
+  Este archivo es el único que normalmente reemplazas después de editar desde el administrador.
+  La landing pública lee esta configuración y arma el diseño por bloques.
+*/
+window.LANDING_PAGE_CONFIG = {
+  meta: {
+    name: "Regreso a clases 2026",
+    version: "4.0",
+    updatedAt: "2026-06-18"
+  },
+  settings: {
+    maxWidth: "1280px",
+    spacing: "comfortable",
+    animation: true,
+    showSectionNumbers: false
+  },
+  blocks: [
+    {
+      id: "hero-principal",
+      type: "hero",
+      enabled: true,
+      locked: true,
+      eyebrow: "Temporada escolar",
+      title: "¡Prepárate para el éxito este regreso a clases!",
+      subtitle: "Todo para organizar, crear, estudiar y volver a clases con estilo. Encuentra agendas, mochilas, útiles, tecnología y promociones por temporada.",
+      ctaLabel: "Ver productos destacados",
+      ctaUrl: "#agendas-escolares",
+      secondaryLabel: "Explorar categorías",
+      secondaryUrl: "#categorias",
+      imageDesktop: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjYyMCIgdmlld0JveD0iMCAwIDE5MjAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDJhNWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M0ZGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI2MjAiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIxNTc0IiBjeT0iMTk4IiByPSIyMTciIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIwKSIvPgo8Y2lyY2xlIGN4PSIxNzg2IiBjeT0iNTMzIiByPSIxNTUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8ZyBmaWx0ZXI9InVybCgjcykiPgogIDxyZWN0IHg9IjEyODYiIHk9IjE0OSIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjEzNjMiIHk9IjExMiIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43MCIvPgogIDxyZWN0IHg9IjE0NDAiIHk9IjE4NiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMjMiIHJ4PSIyMCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii44OCIvPgo8L2c+Cjx0ZXh0IHg9IjglIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiPlJFR1JFU08gQSBDTEFTRVM8L3RleHQ+PHRleHQgeD0iOCUiIHk9IjM2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjkyKSI+VG9kbyBwYXJhIGNyZWFyLCBlc3R1ZGlhciB5IG9yZ2FuaXphcjwvdGV4dD4KPHRleHQgeD0iOCUiIHk9IjgyJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjg2KSI+THVtZW4gwrcgVGVtcG9yYWRhIGVzY29sYXI8L3RleHQ+Cjwvc3ZnPg==",
+      imageMobile: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTEyNSIgdmlld0JveD0iMCAwIDkwMCAxMTI1Ij4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDJhNWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M0ZGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjExMjUiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3MzgiIGN5PSIzNjAiIHI9IjM5NCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMjApIi8+CjxjaXJjbGUgY3g9IjgzNyIgY3k9Ijk2OCIgcj0iMjgxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4xNCkiLz4KPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICA8cmVjdCB4PSI2MDMiIHk9IjI3MCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI0NTAiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjYzOSIgeT0iMjAyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjQ1MCIgcng9IjIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjcwIi8+CiAgPHJlY3QgeD0iNjc1IiB5PSIzMzgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDA1IiByeD0iMjAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODgiLz4KPC9nPgo8dGV4dCB4PSI4JSIgeT0iNDcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIj5SRUdSRVNPIEEKQ0xBU0VTPC90ZXh0Pjx0ZXh0IHg9IjglIiB5PSI2MzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45MikiPkVzcGVjaWFsIGVzY29sYXI8L3RleHQ+Cjx0ZXh0IHg9IjglIiB5PSI4MiUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM3IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC44NikiPkx1bWVuIMK3IFRlbXBvcmFkYSBlc2NvbGFyPC90ZXh0Pgo8L3N2Zz4=",
+      desktopHeight: 460,
+      mobileHeight: 620,
+      imageFit: "cover",
+      imagePosition: "center",
+      badges: ["Hasta 6 MSI", "Kits escolares", "Ofertas por temporada"]
+    },
+    {
+      id: "categorias",
+      type: "categories",
+      enabled: true,
+      title: "Compra por categoría",
+      subtitle: "Organiza la experiencia para que el cliente encuentre rápido lo que necesita.",
+      items: [
+        { "title": "Agendas", "text": "Planeación 2025-2026", "icon": "📘", "url": "#agendas-escolares" },
+        { "title": "Mochilas", "text": "Para todos los estilos", "icon": "🎒", "url": "#mochilas-escolares" },
+        { "title": "Útiles", "text": "Básicos para la lista", "icon": "✏️", "url": "#utiles-escolares" },
+        { "title": "Tecnología", "text": "Apoyo para tareas", "icon": "💻", "url": "#tecnologia-escolar" }
+      ]
+    },
+    {
+      id: "agendas-escolares",
+      type: "carousel",
+      enabled: true,
+      title: "Agendas escolares",
+      subtitle: "Planea clases, tareas y proyectos con diseños para todos los gustos.",
+      products: "342274,342273,263579,316656,343918,332515,301301,307686,356988,356987,346853,341451,285940,356993,307686,343924,346853"
+    },
+    {
+      id: "banner-agendas",
+      type: "banner",
+      enabled: true,
+      title: "Banner de agendas",
+      imageDesktop: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjYyMCIgdmlld0JveD0iMCAwIDE5MjAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjZTRhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY2YjkzIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI2MjAiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIxNTc0IiBjeT0iMTk4IiByPSIyMTciIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIwKSIvPgo8Y2lyY2xlIGN4PSIxNzg2IiBjeT0iNTMzIiByPSIxNTUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8ZyBmaWx0ZXI9InVybCgjcykiPgogIDxyZWN0IHg9IjEyODYiIHk9IjE0OSIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjEzNjMiIHk9IjExMiIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43MCIvPgogIDxyZWN0IHg9IjE0NDAiIHk9IjE4NiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMjMiIHJ4PSIyMCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii44OCIvPgo8L2c+Cjx0ZXh0IHg9IjglIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiPkFHRU5EQVMgMjAyNS0yMDI2PC90ZXh0Pjx0ZXh0IHg9IjglIiB5PSIzNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45MikiPlBsYW5lYSBjYWRhIGTDrWEgY29uIGVzdGlsbzwvdGV4dD4KPHRleHQgeD0iOCUiIHk9IjgyJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjg2KSI+THVtZW4gwrcgVGVtcG9yYWRhIGVzY29sYXI8L3RleHQ+Cjwvc3ZnPg==",
+      imageMobile: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTEyNSIgdmlld0JveD0iMCAwIDkwMCAxMTI1Ij4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjZTRhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY2YjkzIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjExMjUiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3MzgiIGN5PSIzNjAiIHI9IjM5NCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMjApIi8+CjxjaXJjbGUgY3g9IjgzNyIgY3k9Ijk2OCIgcj0iMjgxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4xNCkiLz4KPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICA8cmVjdCB4PSI2MDMiIHk9IjI3MCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI0NTAiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjYzOSIgeT0iMjAyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjQ1MCIgcng9IjIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjcwIi8+CiAgPHJlY3QgeD0iNjc1IiB5PSIzMzgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDA1IiByeD0iMjAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODgiLz4KPC9nPgo8dGV4dCB4PSI4JSIgeT0iNDcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIj5BR0VOREFTPC90ZXh0Pjx0ZXh0IHg9IjglIiB5PSI2MzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45MikiPk9yZ2FuaXphIHR1cyBjbGFzZXM8L3RleHQ+Cjx0ZXh0IHg9IjglIiB5PSI4MiUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM3IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC44NikiPkx1bWVuIMK3IFRlbXBvcmFkYSBlc2NvbGFyPC90ZXh0Pgo8L3N2Zz4=",
+      alt: "Promoción de agendas escolares para regreso a clases",
+      url: "#agendas-escolares",
+      desktopHeight: 360,
+      mobileHeight: 520,
+      imageFit: "cover",
+      imagePosition: "center"
+    },
+    {
+      id: "mochilas-escolares",
+      type: "carousel",
+      enabled: true,
+      title: "Mochilas escolares",
+      subtitle: "Modelos resistentes y funcionales para acompañar cada día de clases.",
+      products: "342274,342273,263579,316656,343918,332515"
+    },
+    {
+      id: "doble-banner",
+      type: "splitBanners",
+      enabled: true,
+      title: "Promociones rápidas",
+      desktopHeight: 330,
+      mobileHeight: 430,
+      banners: [
+        {
+          "title": "Útiles escolares",
+          "imageDesktop": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjYyMCIgdmlld0JveD0iMCAwIDE5MjAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDZkYzhkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmZiN2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI2MjAiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIxNTc0IiBjeT0iMTk4IiByPSIyMTciIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIwKSIvPgo8Y2lyY2xlIGN4PSIxNzg2IiBjeT0iNTMzIiByPSIxNTUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8ZyBmaWx0ZXI9InVybCgjcykiPgogIDxyZWN0IHg9IjEyODYiIHk9IjE0OSIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjEzNjMiIHk9IjExMiIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43MCIvPgogIDxyZWN0IHg9IjE0NDAiIHk9IjE4NiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMjMiIHJ4PSIyMCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii44OCIvPgo8L2c+Cjx0ZXh0IHg9IjglIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiPsOaVElMRVMgRVNDT0xBUkVTPC90ZXh0Pjx0ZXh0IHg9IjglIiB5PSIzNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45MikiPkNvbXBsZXRhIHR1IGxpc3RhIGVzY29sYXI8L3RleHQ+Cjx0ZXh0IHg9IjglIiB5PSI4MiUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC44NikiPkx1bWVuIMK3IFRlbXBvcmFkYSBlc2NvbGFyPC90ZXh0Pgo8L3N2Zz4=",
+          "imageMobile": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTEyNSIgdmlld0JveD0iMCAwIDkwMCAxMTI1Ij4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDZkYzhkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmZiN2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjExMjUiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3MzgiIGN5PSIzNjAiIHI9IjM5NCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMjApIi8+CjxjaXJjbGUgY3g9IjgzNyIgY3k9Ijk2OCIgcj0iMjgxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4xNCkiLz4KPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICA8cmVjdCB4PSI2MDMiIHk9IjI3MCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI0NTAiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjYzOSIgeT0iMjAyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjQ1MCIgcng9IjIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjcwIi8+CiAgPHJlY3QgeD0iNjc1IiB5PSIzMzgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDA1IiByeD0iMjAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODgiLz4KPC9nPgo8dGV4dCB4PSI4JSIgeT0iNDcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIj7DmlRJTEVTPC90ZXh0Pjx0ZXh0IHg9IjglIiB5PSI2MzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45MikiPkxpc3RhIGNvbXBsZXRhPC90ZXh0Pgo8dGV4dCB4PSI4JSIgeT0iODIlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuODYpIj5MdW1lbiDCtyBUZW1wb3JhZGEgZXNjb2xhcjwvdGV4dD4KPC9zdmc+",
+          "alt": "Útiles escolares para completar la lista",
+          "url": "#utiles-escolares",
+          "imageFit": "cover",
+          "imagePosition": "center"
+        },
+        {
+          "title": "Tecnología escolar",
+          "imageDesktop": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjYyMCIgdmlld0JveD0iMCAwIDE5MjAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2Q1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTZkNmQ5Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI2MjAiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIxNTc0IiBjeT0iMTk4IiByPSIyMTciIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIwKSIvPgo8Y2lyY2xlIGN4PSIxNzg2IiBjeT0iNTMzIiByPSIxNTUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8ZyBmaWx0ZXI9InVybCgjcykiPgogIDxyZWN0IHg9IjEyODYiIHk9IjE0OSIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjEzNjMiIHk9IjExMiIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyNDgiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43MCIvPgogIDxyZWN0IHg9IjE0NDAiIHk9IjE4NiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMjMiIHJ4PSIyMCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii44OCIvPgo8L2c+Cjx0ZXh0IHg9IjglIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiPlRFQ05PTE9Hw41BIEVTQ09MQVI8L3RleHQ+PHRleHQgeD0iOCUiIHk9IjM2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjkyKSI+SGVycmFtaWVudGFzIHBhcmEgYXByZW5kZXIgbWVqb3I8L3RleHQ+Cjx0ZXh0IHg9IjglIiB5PSI4MiUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC44NikiPkx1bWVuIMK3IFRlbXBvcmFkYSBlc2NvbGFyPC90ZXh0Pgo8L3N2Zz4=",
+          "imageMobile": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTEyNSIgdmlld0JveD0iMCAwIDkwMCAxMTI1Ij4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2Q1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTZkNmQ5Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTgiIHN0ZERldmlhdGlvbj0iMjAiIGZsb29kLWNvbG9yPSIjMDcxNDJmIiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjExMjUiIHJ4PSIzNCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3MzgiIGN5PSIzNjAiIHI9IjM5NCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMjApIi8+CjxjaXJjbGUgY3g9IjgzNyIgY3k9Ijk2OCIgcj0iMjgxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4xNCkiLz4KPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICA8cmVjdCB4PSI2MDMiIHk9IjI3MCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI0NTAiIHJ4PSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45MiIvPgogIDxyZWN0IHg9IjYzOSIgeT0iMjAyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjQ1MCIgcng9IjIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjcwIi8+CiAgPHJlY3QgeD0iNjc1IiB5PSIzMzgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDA1IiByeD0iMjAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODgiLz4KPC9nPgo8dGV4dCB4PSI4JSIgeT0iNDcyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIj5URUNOT0xPR8ONQTwvdGV4dD48dGV4dCB4PSI4JSIgeT0iNjMyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIj5QYXJhIHRhcmVhczwvdGV4dD4KPHRleHQgeD0iOCUiIHk9IjgyJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjg2KSI+THVtZW4gwrcgVGVtcG9yYWRhIGVzY29sYXI8L3RleHQ+Cjwvc3ZnPg==",
+          "alt": "Tecnología escolar para tareas y proyectos",
+          "url": "#tecnologia-escolar",
+          "imageFit": "cover",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      id: "utiles-escolares",
+      type: "carousel",
+      enabled: true,
+      title: "Útiles escolares esenciales",
+      subtitle: "Plumones, colores, libretas, adhesivos y todo lo necesario para iniciar el ciclo.",
+      products: "301301,307686,356988,356987,346853,341451,285940"
+    },
+    {
+      id: "checklist-escolar",
+      type: "checklist",
+      enabled: true,
+      title: "Checklist inteligente de regreso a clases",
+      subtitle: "Muévelo arriba o abajo según convenga. Puede tomar automáticamente los títulos de los carruseles activos.",
+      mode: "auto",
+      items: []
+    },
+    {
+      id: "tecnologia-escolar",
+      type: "carousel",
+      enabled: true,
+      title: "Tecnología para estudiar mejor",
+      subtitle: "Complementos para tareas, clases en línea, proyectos y organización digital.",
+      products: "356993,307686,343924,346853"
+    },
+    {
+      id: "cta-final",
+      type: "cta",
+      enabled: true,
+      title: "Arma tu regreso a clases desde hoy",
+      text: "Combina productos, promociones y categorías en una experiencia visual que guía al cliente de inicio a fin.",
+      buttonLabel: "Volver al inicio",
+      buttonUrl: "#hero-principal"
+    }
+  ]
+};
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  var PREVIEW_CSS = ":root {\n  --lc-bg: #f4f7fb;\n  --lc-card: #ffffff;\n  --lc-text: #07142f;\n  --lc-muted: #64718b;\n  --lc-primary: #4bb0f3;\n  --lc-primary-dark: #2b3790;\n  --lc-accent: #ffe241;\n  --lc-line: rgba(7, 20, 47, .10);\n  --lc-shadow: 0 24px 70px rgba(19, 37, 82, .13);\n  --lc-radius-sm: 16px;\n  --lc-radius-md: 24px;\n  --lc-radius-lg: 36px;\n  --lc-max: 1280px;\n  --lc-space: clamp(30px, 5vw, 72px);\n  color-scheme: light;\n}\n\n* { box-sizing: border-box; }\nhtml { scroll-behavior: smooth; }\nbody {\n  margin: 0;\n  font-family: Poppins, Montserrat, Arial, Helvetica, sans-serif;\n  background: var(--lc-bg);\n  color: var(--lc-text);\n}\nimg { display: block; max-width: 100%; }\na { color: inherit; text-decoration: none; }\n\n.lc-page {\n  width: 100%;\n  overflow: hidden;\n  background:\n    radial-gradient(circle at 8% 5%, rgba(75,176,243,.18), transparent 26rem),\n    radial-gradient(circle at 92% 12%, rgba(255,226,65,.22), transparent 24rem),\n    linear-gradient(180deg, #f7f9ff 0%, #eef3fa 48%, #f7f9ff 100%);\n}\n.lc-container { width: min(calc(100% - 32px), var(--lc-max)); margin: 0 auto; }\n.lc-section { padding: calc(var(--lc-space) * .56) 0; }\n.lc-section:first-child { padding-top: clamp(18px, 3vw, 36px); }\n\n.lc-title { margin: 0; color: var(--lc-text); line-height: .98; letter-spacing: -.055em; font-size: clamp(2.35rem, 6.2vw, 6.5rem); font-weight: 950; }\n.lc-title--section { font-size: clamp(1.75rem, 3vw, 3.25rem); line-height: 1.02; }\n.lc-subtitle { max-width: 760px; margin: 16px 0 0; color: var(--lc-muted); font-size: clamp(1rem, 1.25vw, 1.22rem); line-height: 1.7; }\n.lc-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(75, 176, 243, .14); color: var(--lc-primary-dark); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }\n.lc-eyebrow::before { content: \"\u2726\"; color: var(--lc-primary); }\n.lc-section__head { margin-bottom: clamp(18px, 3vw, 34px); }\n.lc-section__head .lc-subtitle { margin-top: 10px; }\n\n.lc-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: linear-gradient(135deg, var(--lc-primary), #76cbff); color: #fff; font-weight: 900; box-shadow: 0 12px 30px rgba(75,176,243,.34); transition: transform .2s ease, box-shadow .2s ease; }\n.lc-button:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(75,176,243,.42); }\n.lc-button--ghost { background: #fff; color: var(--lc-primary-dark); border: 1px solid var(--lc-line); box-shadow: none; }\n\n.lc-hero { padding: clamp(20px, 4vw, 56px) 0 calc(var(--lc-space) * .55); }\n.lc-hero__card { position: relative; display: grid; grid-template-columns: minmax(0, .92fr) minmax(360px, .78fr); align-items: center; gap: clamp(22px, 4vw, 56px); padding: clamp(24px, 4vw, 58px); border-radius: var(--lc-radius-lg); background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.7); box-shadow: var(--lc-shadow); isolation: isolate; overflow: hidden; }\n.lc-hero__card::before { content: \"\"; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(75,176,243,.16), transparent 45%, rgba(255,226,65,.17)); z-index: -1; }\n.lc-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }\n.lc-hero__badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }\n.lc-hero__badges li { padding: 10px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--lc-line); color: var(--lc-primary-dark); font-size: .9rem; font-weight: 900; }\n.lc-hero__visual { height: var(--banner-h); min-height: 360px; border-radius: calc(var(--lc-radius-lg) - 8px); overflow: hidden; background: #e7eef8; box-shadow: 0 20px 50px rgba(31,45,86,.18); }\n.lc-hero__visual img { width: 100%; height: 100%; object-fit: var(--banner-fit); object-position: var(--banner-pos); }\n\n.lc-category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }\n.lc-category { position: relative; min-height: 162px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 22px; border-radius: var(--lc-radius-md); background: #fff; border: 1px solid var(--lc-line); box-shadow: 0 18px 42px rgba(22,38,76,.08); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }\n.lc-category:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(22,38,76,.13); }\n.lc-category__icon { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, rgba(75,176,243,.16), rgba(255,226,65,.28)); font-size: 1.7rem; }\n.lc-category strong { font-size: 1.25rem; }\n.lc-category small { color: var(--lc-muted); font-weight: 700; }\n\n.lc-section--banner { padding-top: calc(var(--lc-space) * .4); padding-bottom: calc(var(--lc-space) * .4); }\n.lc-banner, .lc-split-banner { display: block; border-radius: var(--lc-radius-lg); overflow: hidden; background: #dde8f6; box-shadow: var(--lc-shadow); }\n.lc-banner__media { display: block; height: var(--banner-h); width: 100%; }\n.lc-banner__media img { width: 100%; height: 100%; object-fit: var(--banner-fit); object-position: var(--banner-pos); }\n.lc-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }\n\n.lc-section--carousel { position: relative; }\n.lc-section--carousel .bannerProductosLandingSection { min-height: 96px; }\n.lc-carousel-preview { display: grid; gap: 10px; padding: 22px; border: 1px dashed rgba(43,55,144,.32); border-radius: var(--lc-radius-md); background: rgba(255,255,255,.76); color: var(--lc-muted); }\n.lc-carousel-preview strong { color: var(--lc-primary-dark); }\n.lc-carousel-preview code { display: block; white-space: pre-wrap; word-break: break-word; padding: 14px; border-radius: 14px; background: #07142f; color: #fff; font-size: .84rem; }\n\n.lc-checklist-card, .lc-cta-card { padding: clamp(24px, 4vw, 46px); border-radius: var(--lc-radius-lg); background: #fff; border: 1px solid var(--lc-line); box-shadow: var(--lc-shadow); }\n.lc-checklist-card .lc-section__head { margin-bottom: 20px; }\n.lc-progress { height: 12px; border-radius: 999px; background: #e7eef8; overflow: hidden; margin: 10px 0 20px; }\n.lc-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lc-primary), var(--lc-accent)); transition: width .2s ease; }\n.lc-checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.lc-check-item { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--lc-radius-sm); background: #f5f8fd; border: 1px solid var(--lc-line); cursor: pointer; }\n.lc-check-item input { position: absolute; opacity: 0; pointer-events: none; }\n.lc-check-item span { width: 24px; height: 24px; border-radius: 8px; background: #fff; border: 2px solid rgba(43,55,144,.25); flex: 0 0 auto; }\n.lc-check-item input:checked + span { background: var(--lc-primary); border-color: var(--lc-primary); box-shadow: inset 0 0 0 5px #fff; }\n.lc-check-item strong { font-weight: 900; }\n.lc-checklist-count { margin: 18px 0 0; color: var(--lc-muted); }\n.lc-checklist-count strong { color: var(--lc-primary-dark); }\n.lc-cta-card { text-align: center; background: linear-gradient(135deg, #fff, #eef7ff); }\n.lc-cta-card .lc-subtitle { margin-left: auto; margin-right: auto; }\n.lc-cta-card .lc-button { margin-top: 24px; }\n\n[data-lc-animate] { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }\n[data-lc-animate].is-visible { opacity: 1; transform: none; }\n\n.lc-loading { padding: 50px; text-align: center; color: var(--lc-muted); }\n\n@media (prefers-reduced-motion: reduce) {\n  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }\n  [data-lc-animate] { opacity: 1; transform: none; }\n}\n\n@media (max-width: 980px) {\n  .lc-hero__card { grid-template-columns: 1fr; }\n  .lc-hero__visual { min-height: auto; height: min(var(--banner-h), 460px); }\n  .lc-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n\n@media (max-width: 640px) {\n  .lc-container { width: min(calc(100% - 22px), var(--lc-max)); }\n  .lc-section { padding: calc(var(--lc-space) * .45) 0; }\n  .lc-hero { padding-top: 14px; }\n  .lc-hero__card { padding: 18px; border-radius: 26px; }\n  .lc-title { font-size: clamp(2.25rem, 13vw, 4rem); }\n  .lc-title--section { font-size: clamp(1.55rem, 8vw, 2.35rem); }\n  .lc-hero__visual, .lc-banner__media { height: var(--banner-mobile-h); }\n  .lc-hero__actions { display: grid; }\n  .lc-button { width: 100%; }\n  .lc-category-grid, .lc-split-grid, .lc-checklist { grid-template-columns: 1fr; }\n  .lc-category { min-height: 138px; }\n  .lc-banner, .lc-split-banner { border-radius: 24px; }\n}\n";
+  var PREVIEW_APP = "(function () {\n  \"use strict\";\n\n  var PREVIEW_KEY = \"lc_builder_preview_config_v4\";\n  var root = document.getElementById(\"landing-root\");\n  if (!root) return;\n\n  var params = new URLSearchParams(window.location.search);\n  var isPreview = params.get(\"preview\") === \"1\";\n  var config = getConfig(isPreview);\n\n  document.documentElement.classList.toggle(\"lc-preview-mode\", isPreview);\n  applySettings(config.settings || {});\n  renderLanding(config);\n  setupAnimation(config.settings || {});\n  setupChecklist();\n\n  function getConfig(allowPreview) {\n    if (allowPreview) {\n      try {\n        var stored = window.localStorage.getItem(PREVIEW_KEY);\n        if (stored) return JSON.parse(stored);\n      } catch (error) {\n        console.warn(\"No se pudo cargar la vista previa local:\", error);\n      }\n    }\n    return window.LANDING_PAGE_CONFIG || { settings: {}, blocks: [] };\n  }\n\n  function applySettings(settings) {\n    document.documentElement.style.setProperty(\"--lc-max\", settings.maxWidth || \"1280px\");\n    var space = \"clamp(30px, 5vw, 72px)\";\n    if (settings.spacing === \"compact\") space = \"clamp(22px, 4vw, 50px)\";\n    if (settings.spacing === \"wide\") space = \"clamp(42px, 6vw, 96px)\";\n    document.documentElement.style.setProperty(\"--lc-space\", space);\n  }\n\n  function renderLanding(pageConfig) {\n    var blocks = Array.isArray(pageConfig.blocks) ? pageConfig.blocks.filter(function (block) { return block && block.enabled !== false; }) : [];\n    root.innerHTML = blocks.length ? blocks.map(function (block, index) {\n      var renderer = renderers[block.type];\n      return renderer ? renderer(block, blocks, index) : \"\";\n    }).join(\"\") : '<section class=\"lc-loading\">No hay bloques activos para mostrar.</section>';\n  }\n\n  var renderers = {\n    hero: renderHero,\n    categories: renderCategories,\n    banner: renderBanner,\n    splitBanners: renderSplitBanners,\n    carousel: renderCarousel,\n    checklist: renderChecklist,\n    cta: renderCta\n  };\n\n  function sectionStart(block, extraClass) {\n    return '<section id=\"' + escapeAttr(block.id || \"\") + '\" class=\"lc-section ' + (extraClass || \"\") + '\" data-lc-animate><div class=\"lc-container\">';\n  }\n\n  function sectionEnd() {\n    return '</div></section>';\n  }\n\n  function renderHead(block) {\n    if (!block.title && !block.subtitle && !block.eyebrow) return \"\";\n    return '<div class=\"lc-section__head\">' +\n      (block.eyebrow ? '<span class=\"lc-eyebrow\">' + escapeHtml(block.eyebrow) + '</span>' : '') +\n      (block.title ? '<h2 class=\"lc-title lc-title--section\">' + escapeHtml(block.title) + '</h2>' : '') +\n      (block.subtitle ? '<p class=\"lc-subtitle\">' + escapeHtml(block.subtitle) + '</p>' : '') +\n    '</div>';\n  }\n\n  function renderHero(block) {\n    var badges = Array.isArray(block.badges) ? block.badges : [];\n    var style = bannerStyle(block, true);\n    return '<section id=\"' + escapeAttr(block.id || \"hero\") + '\" class=\"lc-hero\" data-lc-animate>' +\n      '<div class=\"lc-container\">' +\n        '<div class=\"lc-hero__card\">' +\n          '<div class=\"lc-hero__content\">' +\n            (block.eyebrow ? '<span class=\"lc-eyebrow\">' + escapeHtml(block.eyebrow) + '</span>' : '') +\n            '<h1 class=\"lc-title\">' + escapeHtml(block.title || \"Regreso a clases\") + '</h1>' +\n            (block.subtitle ? '<p class=\"lc-subtitle\">' + escapeHtml(block.subtitle) + '</p>' : '') +\n            '<div class=\"lc-hero__actions\">' +\n              (block.ctaLabel ? '<a class=\"lc-button\" href=\"' + escapeAttr(block.ctaUrl || \"#\") + '\">' + escapeHtml(block.ctaLabel) + '</a>' : '') +\n              (block.secondaryLabel ? '<a class=\"lc-button lc-button--ghost\" href=\"' + escapeAttr(block.secondaryUrl || \"#\") + '\">' + escapeHtml(block.secondaryLabel) + '</a>' : '') +\n            '</div>' +\n            (badges.length ? '<ul class=\"lc-hero__badges\">' + badges.map(function (badge) { return '<li>' + escapeHtml(badge) + '</li>'; }).join(\"\") + '</ul>' : '') +\n          '</div>' +\n          '<picture class=\"lc-hero__visual\" style=\"' + style + '\">' +\n            (block.imageMobile ? '<source media=\"(max-width: 640px)\" srcset=\"' + escapeAttr(block.imageMobile) + '\">' : '') +\n            '<img src=\"' + escapeAttr(block.imageDesktop || block.imageMobile || \"\") + '\" alt=\"' + escapeAttr(block.alt || block.title || \"Regreso a clases\") + '\" loading=\"eager\">' +\n          '</picture>' +\n        '</div>' +\n      '</div>' +\n    '</section>';\n  }\n\n  function renderCategories(block) {\n    var items = Array.isArray(block.items) ? block.items : [];\n    return sectionStart(block, \"lc-section--categories\") + renderHead(block) +\n      '<div class=\"lc-category-grid\">' + items.map(function (item) {\n        return '<a class=\"lc-category\" href=\"' + escapeAttr(item.url || \"#\") + '\">' +\n          '<span class=\"lc-category__icon\">' + escapeHtml(item.icon || \"\u2726\") + '</span>' +\n          '<strong>' + escapeHtml(item.title || \"Categor\u00eda\") + '</strong>' +\n          '<small>' + escapeHtml(item.text || \"\") + '</small>' +\n        '</a>';\n      }).join(\"\") + '</div>' + sectionEnd();\n  }\n\n  function renderBanner(block) {\n    var inner = bannerPicture(block, \"lc-banner__media\");\n    return sectionStart(block, \"lc-section--banner\") +\n      '<a class=\"lc-banner\" href=\"' + escapeAttr(block.url || \"#\") + '\" aria-label=\"' + escapeAttr(block.alt || block.title || \"Banner\") + '\">' + inner + '</a>' +\n    sectionEnd();\n  }\n\n  function renderSplitBanners(block) {\n    var banners = Array.isArray(block.banners) ? block.banners : [];\n    return sectionStart(block, \"lc-section--split\") + renderHead(block) +\n      '<div class=\"lc-split-grid\">' + banners.map(function (banner) {\n        var merged = Object.assign({}, block, banner, {\n          desktopHeight: banner.desktopHeight || block.desktopHeight,\n          mobileHeight: banner.mobileHeight || block.mobileHeight\n        });\n        return '<a class=\"lc-split-banner\" href=\"' + escapeAttr(banner.url || \"#\") + '\" aria-label=\"' + escapeAttr(banner.alt || banner.title || \"Banner\") + '\">' +\n          bannerPicture(merged, \"lc-banner__media\") +\n        '</a>';\n      }).join(\"\") + '</div>' + sectionEnd();\n  }\n\n  function renderCarousel(block) {\n    var products = normalizeSkus(block.products || \"\");\n    var code = '<div class=\"bannerProductosLandingSection\" data-products=\"' + escapeAttr(products) + '\">&nbsp;</div>';\n    var preview = isPreview ? '<div class=\"lc-carousel-preview\"><strong>Vista previa est\u00e1tica del carrusel autom\u00e1tico</strong><span>' + escapeHtml(products || \"Sin SKUs todav\u00eda\") + '</span><code>' + escapeHtml(code) + '</code></div>' : '';\n    return sectionStart(block, \"lc-section--carousel\") + renderHead(block) + code + preview + sectionEnd();\n  }\n\n  function renderChecklist(block, blocks) {\n    var items = [];\n    if (block.mode === \"manual\" && Array.isArray(block.items) && block.items.length) {\n      items = block.items;\n    } else {\n      items = blocks.filter(function (candidate) {\n        return candidate.type === \"carousel\" && candidate.enabled !== false && candidate.title;\n      }).map(function (candidate) {\n        return candidate.title;\n      });\n    }\n    if (!items.length) items = [\"Agendas\", \"Mochilas\", \"\u00datiles\", \"Tecnolog\u00eda\"];\n\n    return sectionStart(block, \"lc-section--checklist\") +\n      '<div class=\"lc-checklist-card\">' + renderHead(block) +\n        '<div class=\"lc-progress\"><span style=\"width:0%\"></span></div>' +\n        '<div class=\"lc-checklist\">' + items.map(function (item, index) {\n          var label = typeof item === \"string\" ? item : item.title;\n          return '<label class=\"lc-check-item\"><input type=\"checkbox\" data-check-item><span></span><strong>' + escapeHtml(label || (\"Elemento \" + (index + 1))) + '</strong></label>';\n        }).join(\"\") + '</div>' +\n        '<p class=\"lc-checklist-count\"><strong data-check-count>0%</strong> de la lista revisada</p>' +\n      '</div>' + sectionEnd();\n  }\n\n  function renderCta(block) {\n    return sectionStart(block, \"lc-section--cta\") +\n      '<div class=\"lc-cta-card\">' +\n        '<h2 class=\"lc-title lc-title--section\">' + escapeHtml(block.title || \"\") + '</h2>' +\n        (block.text ? '<p class=\"lc-subtitle\">' + escapeHtml(block.text) + '</p>' : '') +\n        (block.buttonLabel ? '<a class=\"lc-button\" href=\"' + escapeAttr(block.buttonUrl || \"#\") + '\">' + escapeHtml(block.buttonLabel) + '</a>' : '') +\n      '</div>' + sectionEnd();\n  }\n\n  function bannerPicture(block, className) {\n    return '<picture class=\"' + className + '\" style=\"' + bannerStyle(block) + '\">' +\n      (block.imageMobile ? '<source media=\"(max-width: 640px)\" srcset=\"' + escapeAttr(block.imageMobile) + '\">' : '') +\n      '<img src=\"' + escapeAttr(block.imageDesktop || block.imageMobile || \"\") + '\" alt=\"' + escapeAttr(block.alt || block.title || \"Banner\") + '\" loading=\"lazy\">' +\n    '</picture>';\n  }\n\n  function bannerStyle(block, isHero) {\n    var desktop = Number(block.desktopHeight || (isHero ? 460 : 360));\n    var mobile = Number(block.mobileHeight || (isHero ? 620 : 520));\n    var fit = block.imageFit || \"cover\";\n    var position = block.imagePosition || \"center\";\n    return '--banner-h:' + desktop + 'px;--banner-mobile-h:' + mobile + 'px;--banner-fit:' + escapeAttr(fit) + ';--banner-pos:' + escapeAttr(position) + ';';\n  }\n\n  function setupAnimation(settings) {\n    if (settings.animation === false || !('IntersectionObserver' in window)) {\n      document.querySelectorAll('[data-lc-animate]').forEach(function (node) { node.classList.add('is-visible'); });\n      return;\n    }\n    var observer = new IntersectionObserver(function (entries) {\n      entries.forEach(function (entry) {\n        if (entry.isIntersecting) {\n          entry.target.classList.add('is-visible');\n          observer.unobserve(entry.target);\n        }\n      });\n    }, { threshold: 0.12 });\n    document.querySelectorAll('[data-lc-animate]').forEach(function (node) { observer.observe(node); });\n  }\n\n  function setupChecklist() {\n    var inputs = document.querySelectorAll('[data-check-item]');\n    if (!inputs.length) return;\n    var update = function () {\n      var total = inputs.length;\n      var checked = Array.prototype.filter.call(inputs, function (input) { return input.checked; }).length;\n      var percent = Math.round((checked / total) * 100);\n      document.querySelectorAll('.lc-progress span').forEach(function (bar) { bar.style.width = percent + '%'; });\n      document.querySelectorAll('[data-check-count]').forEach(function (node) { node.textContent = percent + '%'; });\n    };\n    inputs.forEach(function (input) { input.addEventListener('change', update); });\n    update();\n  }\n\n  function normalizeSkus(value) {\n    return String(value || \"\").split(/[\\s,;]+/).map(function (item) { return item.trim(); }).filter(Boolean).join(\",\");\n  }\n\n  function escapeHtml(value) {\n    return String(value == null ? \"\" : value).replace(/[&<>\"']/g, function (char) {\n      return ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#039;\" })[char];\n    });\n  }\n\n  function escapeAttr(value) {\n    return escapeHtml(value).replace(/`/g, \"&#096;\");\n  }\n})();\n";
+
+  var PREVIEW_KEY = "lc_builder_preview_config_v4";
+  var DEFAULT_CONFIG = clone(window.LANDING_PAGE_CONFIG || { settings: {}, blocks: [] });
+  var config = loadConfig();
+  var selectedId = (config.blocks && config.blocks[0] && config.blocks[0].id) || null;
+  var draggedId = null;
+  var connectedFileHandle = null;
+
+  var els = {
+    blockList: document.getElementById("blockList"),
+    editorTitle: document.getElementById("editorTitle"),
+    editorNote: document.getElementById("editorNote"),
+    editorForm: document.getElementById("editorForm"),
+    previewFrame: document.getElementById("previewFrame"),
+    toast: document.getElementById("toast"),
+    importInput: document.getElementById("importInput")
+  };
+
+  bindTopbar();
+  bindAddButtons();
+  savePreview(false);
+  renderAll();
+  refreshPreview();
+
+  function bindTopbar() {
+    document.getElementById("savePreviewBtn").addEventListener("click", function () { savePreview(true); refreshPreview(); });
+    document.getElementById("refreshPreviewBtn").addEventListener("click", refreshPreview);
+    document.getElementById("exportBtn").addEventListener("click", exportConfigFile);
+    document.getElementById("copyBtn").addEventListener("click", copyConfig);
+    document.getElementById("importBtn").addEventListener("click", function () { els.importInput.click(); });
+    document.getElementById("resetBtn").addEventListener("click", resetConfig);
+    document.getElementById("connectFileBtn").addEventListener("click", connectFile);
+    document.getElementById("saveConnectedBtn").addEventListener("click", saveConnectedFile);
+    els.importInput.addEventListener("change", importConfigFile);
+
+    if (!("showOpenFilePicker" in window) || !("showSaveFilePicker" in window)) {
+      document.getElementById("connectFileBtn").title = "Tu navegador no permite guardar directo en archivos locales. Usa Exportar.";
+      document.getElementById("saveConnectedBtn").title = "Tu navegador no permite guardar directo en archivos locales. Usa Exportar.";
+    }
+  }
+
+  function bindAddButtons() {
+    document.querySelectorAll("[data-add]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        addBlock(btn.getAttribute("data-add"));
+      });
+    });
+  }
+
+  function loadConfig() {
+    try {
+      var saved = localStorage.getItem(PREVIEW_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (error) {
+      console.warn(error);
+    }
+    return clone(DEFAULT_CONFIG);
+  }
+
+  function savePreview(showToast) {
+    try {
+      localStorage.setItem(PREVIEW_KEY, JSON.stringify(config));
+      if (showToast) notify("Vista previa guardada.");
+    } catch (error) {
+      notify("No se pudo guardar: " + error.message);
+    }
+  }
+
+  function refreshPreview() {
+    savePreview(false);
+    if (!els.previewFrame) return;
+    els.previewFrame.srcdoc = buildPreviewDocument(config);
+  }
+
+  function buildPreviewDocument(data) {
+    var safeConfig = JSON.stringify(data).replace(/</g, "\u003c");
+    return "<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vista previa</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>" + PREVIEW_CSS + "</style></head><body><main id="landing-root" class="lc-page" aria-live="polite"><section class="lc-loading">Cargando vista previa...</section></main><script>window.LANDING_PAGE_CONFIG=" + safeConfig + ";<\/script><script>" + PREVIEW_APP + "<\/script></body></html>";
+  }
+
+  function renderAll() {
+    ensureSelection();
+    renderBlockList();
+    renderEditor();
+  }
+
+  function ensureSelection() {
+    if (!selectedId || !getBlock(selectedId)) {
+      selectedId = config.blocks && config.blocks[0] ? config.blocks[0].id : null;
+    }
+  }
+
+  function renderBlockList() {
+    els.blockList.innerHTML = "";
+    (config.blocks || []).forEach(function (block, index) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.draggable = true;
+      item.className = "admin-block-item" + (block.id === selectedId ? " is-active" : "") + (block.enabled === false ? " is-disabled" : "");
+      item.dataset.id = block.id;
+      item.innerHTML = "<strong>" + escapeHtml(block.title || block.eyebrow || labelForType(block.type)) + (block.locked ? " <span class='admin-pill'>base</span>" : "") + "</strong><span>" + (index + 1) + ". " + labelForType(block.type) + " · ID: " + escapeHtml(block.id) + "</span>";
+      item.addEventListener("click", function () { selectedId = block.id; renderAll(); });
+      item.addEventListener("dragstart", function () { draggedId = block.id; item.style.opacity = ".45"; });
+      item.addEventListener("dragend", function () { draggedId = null; item.style.opacity = ""; });
+      item.addEventListener("dragover", function (event) { event.preventDefault(); });
+      item.addEventListener("drop", function (event) {
+        event.preventDefault();
+        if (!draggedId || draggedId === block.id) return;
+        moveBlockBefore(draggedId, block.id);
+      });
+      els.blockList.appendChild(item);
+    });
+  }
+
+  function renderEditor() {
+    var block = getSelectedBlock();
+    if (!block) {
+      els.editorTitle.textContent = "Sin bloques";
+      els.editorNote.textContent = "Agrega un carrusel o banner para empezar.";
+      els.editorForm.innerHTML = "";
+      return;
+    }
+
+    els.editorTitle.textContent = "Editando: " + labelForType(block.type);
+    els.editorNote.textContent = block.locked
+      ? "Este bloque forma parte del diseño base. Puedes modificar contenido, imágenes y tamaños, pero no es necesario construirlo desde cero."
+      : "Bloque variable. Puedes moverlo, duplicarlo, ocultarlo o eliminarlo.";
+    els.editorForm.innerHTML = "";
+
+    els.editorForm.appendChild(toggleField("Mostrar bloque", "enabled", block.enabled !== false));
+    els.editorForm.appendChild(field("ID / ancla", "id", block.id || "", "text", "Debe ser único. También funciona para enlaces tipo #agendas-escolares."));
+
+    if (block.type === "hero") renderHeroEditor(block);
+    if (block.type === "banner") renderBannerEditor(block);
+    if (block.type === "splitBanners") renderSplitBannersEditor(block);
+    if (block.type === "carousel") renderCarouselEditor(block);
+    if (block.type === "checklist") renderChecklistEditor(block);
+    if (block.type === "categories") renderCategoriesEditor(block);
+    if (block.type === "cta") renderCtaEditor(block);
+
+    renderBlockActions(block);
+  }
+
+  function renderHeroEditor(block) {
+    els.editorForm.appendChild(infoBox("Banner principal definido", "La estructura del hero se mantiene fija para conservar diseño. Tú puedes cambiar textos, imágenes y altura sin tocar el HTML."));
+    els.editorForm.appendChild(field("Etiqueta superior", "eyebrow", block.eyebrow || ""));
+    els.editorForm.appendChild(field("Título principal", "title", block.title || ""));
+    els.editorForm.appendChild(textareaField("Subtítulo", "subtitle", block.subtitle || ""));
+    els.editorForm.appendChild(field("Texto botón principal", "ctaLabel", block.ctaLabel || ""));
+    els.editorForm.appendChild(field("URL botón principal", "ctaUrl", block.ctaUrl || ""));
+    els.editorForm.appendChild(field("Texto botón secundario", "secondaryLabel", block.secondaryLabel || ""));
+    els.editorForm.appendChild(field("URL botón secundario", "secondaryUrl", block.secondaryUrl || ""));
+    renderImageSizeFields(block, "Imagen / tamaño del banner principal");
+    els.editorForm.appendChild(textareaField("Badges, uno por línea", "badges", (block.badges || []).join("\n"), "Ejemplo: Hasta 6 MSI"));
+  }
+
+  function renderBannerEditor(block) {
+    els.editorForm.appendChild(field("Nombre interno", "title", block.title || ""));
+    renderImageSizeFields(block, "Imagen / tamaño del banner");
+    els.editorForm.appendChild(field("URL destino", "url", block.url || "#"));
+    els.editorForm.appendChild(field("Texto alternativo", "alt", block.alt || ""));
+  }
+
+  function renderImageSizeFields(block, title) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-panel";
+    wrap.innerHTML = "<h2>" + escapeHtml(title) + "</h2>";
+    wrap.appendChild(field("Imagen desktop", "imageDesktop", block.imageDesktop || "", "text", "Puedes usar assets/imagen.svg o una URL completa https://..."));
+    wrap.appendChild(field("Imagen mobile", "imageMobile", block.imageMobile || "", "text", "Recomendado usar imagen específica para mobile para que no se vea pequeña."));
+    var row1 = document.createElement("div");
+    row1.className = "admin-field-row";
+    row1.appendChild(field("Altura desktop en px", "desktopHeight", block.desktopHeight || 360, "number"));
+    row1.appendChild(field("Altura mobile en px", "mobileHeight", block.mobileHeight || 520, "number"));
+    wrap.appendChild(row1);
+    var row2 = document.createElement("div");
+    row2.className = "admin-field-row";
+    row2.appendChild(selectField("Ajuste de imagen", "imageFit", block.imageFit || "cover", [["cover", "Cubrir contenedor"], ["contain", "Mostrar completa"]]));
+    row2.appendChild(selectField("Posición", "imagePosition", block.imagePosition || "center", [["center", "Centro"], ["top", "Arriba"], ["bottom", "Abajo"], ["left", "Izquierda"], ["right", "Derecha"]]));
+    wrap.appendChild(row2);
+    els.editorForm.appendChild(wrap);
+  }
+
+  function renderSplitBannersEditor(block) {
+    els.editorForm.appendChild(field("Título de la sección", "title", block.title || ""));
+    var sizeRow = document.createElement("div");
+    sizeRow.className = "admin-field-row";
+    sizeRow.appendChild(field("Altura desktop general", "desktopHeight", block.desktopHeight || 330, "number"));
+    sizeRow.appendChild(field("Altura mobile general", "mobileHeight", block.mobileHeight || 430, "number"));
+    els.editorForm.appendChild(sizeRow);
+
+    var list = document.createElement("div");
+    list.className = "admin-mini-list";
+    (block.banners || []).forEach(function (banner, index) {
+      var card = document.createElement("div");
+      card.className = "admin-mini-card";
+      card.innerHTML = "<h3>Banner " + (index + 1) + "</h3>";
+      card.appendChild(nestedField("Título", block, ["banners", index, "title"], banner.title || ""));
+      card.appendChild(nestedField("Imagen desktop", block, ["banners", index, "imageDesktop"], banner.imageDesktop || ""));
+      card.appendChild(nestedField("Imagen mobile", block, ["banners", index, "imageMobile"], banner.imageMobile || ""));
+      card.appendChild(nestedField("URL destino", block, ["banners", index, "url"], banner.url || "#"));
+      card.appendChild(nestedField("Texto alternativo", block, ["banners", index, "alt"], banner.alt || ""));
+      list.appendChild(card);
+    });
+    els.editorForm.appendChild(list);
+  }
+
+  function renderCarouselEditor(block) {
+    els.editorForm.appendChild(infoBox("Carrusel automático del sitio", "Solo escribe título y SKUs. La landing genera automáticamente el div bannerProductosLandingSection con data-products."));
+    els.editorForm.appendChild(field("Título del carrusel", "title", block.title || ""));
+    els.editorForm.appendChild(textareaField("Subtítulo", "subtitle", block.subtitle || ""));
+    els.editorForm.appendChild(textareaField("SKUs / IDs de productos", "products", block.products || "", "Pega IDs separados por coma, espacio o salto de línea."));
+    var code = '<div class="bannerProductosLandingSection" data-products="' + normalizeSkus(block.products || "") + '">&nbsp;</div>';
+    var box = document.createElement("div");
+    box.className = "admin-code";
+    box.innerHTML = "<strong>Código generado</strong><textarea readonly>" + escapeHtml(code) + "</textarea>";
+    els.editorForm.appendChild(box);
+  }
+
+  function renderChecklistEditor(block) {
+    els.editorForm.appendChild(infoBox("Recomendación", "No lo dejes necesariamente hasta abajo. Muévelo después de los primeros carruseles si quieres que ayude a decidir compra."));
+    els.editorForm.appendChild(field("Título", "title", block.title || ""));
+    els.editorForm.appendChild(textareaField("Subtítulo", "subtitle", block.subtitle || ""));
+    els.editorForm.appendChild(selectField("Modo", "mode", block.mode || "auto", [["auto", "Automático: usa títulos de carruseles activos"], ["manual", "Manual: escribo mis puntos"]]));
+    els.editorForm.appendChild(textareaField("Items manuales, uno por línea", "items", (block.items || []).join("\n"), "Solo aplica cuando el modo es manual."));
+  }
+
+  function renderCategoriesEditor(block) {
+    els.editorForm.appendChild(field("Título", "title", block.title || ""));
+    els.editorForm.appendChild(textareaField("Subtítulo", "subtitle", block.subtitle || ""));
+    els.editorForm.appendChild(textareaField("Categorías en JSON", "items", JSON.stringify(block.items || [], null, 2), "Cada item usa title, text, icon y url."));
+  }
+
+  function renderCtaEditor(block) {
+    els.editorForm.appendChild(field("Título", "title", block.title || ""));
+    els.editorForm.appendChild(textareaField("Texto", "text", block.text || ""));
+    els.editorForm.appendChild(field("Texto del botón", "buttonLabel", block.buttonLabel || ""));
+    els.editorForm.appendChild(field("URL del botón", "buttonUrl", block.buttonUrl || "#"));
+  }
+
+  function renderBlockActions(block) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-panel";
+    wrap.innerHTML = "<h2>Acciones del bloque</h2>";
+    var actions = document.createElement("div");
+    actions.className = "admin-actions";
+    actions.appendChild(button("↑ Subir", function () { moveSelected(-1); }));
+    actions.appendChild(button("↓ Bajar", function () { moveSelected(1); }));
+    actions.appendChild(button("Duplicar", function () { duplicateBlock(block.id); }));
+    if (!block.locked) {
+      var del = button("Eliminar", function () { deleteBlock(block.id); });
+      del.classList.add("admin-btn--danger");
+      actions.appendChild(del);
+    }
+    wrap.appendChild(actions);
+    var note = document.createElement("div");
+    note.className = "admin-publish-box";
+    note.innerHTML = "<strong>Publicación</strong>Al terminar, usa Exportar o Guardar directo. Solo se reemplaza <code>landing-config.js</code>; no tienes que tocar el HTML público.";
+    wrap.appendChild(note);
+    els.editorForm.appendChild(wrap);
+  }
+
+  function field(label, key, value, type, hint) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-field";
+    wrap.innerHTML = "<label>" + escapeHtml(label) + "</label>";
+    var input = document.createElement("input");
+    input.type = type || "text";
+    input.value = value == null ? "" : value;
+    input.addEventListener("input", function () { updateSelected(key, parseValue(key, input.value)); });
+    wrap.appendChild(input);
+    if (hint) wrap.appendChild(hintNode(hint));
+    return wrap;
+  }
+
+  function nestedField(label, rootBlock, path, value) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-field";
+    wrap.innerHTML = "<label>" + escapeHtml(label) + "</label>";
+    var input = document.createElement("input");
+    input.type = "text";
+    input.value = value == null ? "" : value;
+    input.addEventListener("input", function () {
+      setDeep(rootBlock, path, input.value);
+      savePreview(false);
+      refreshPreview();
+      renderBlockList();
+    });
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function textareaField(label, key, value, hint) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-field";
+    wrap.innerHTML = "<label>" + escapeHtml(label) + "</label>";
+    var textarea = document.createElement("textarea");
+    textarea.value = value == null ? "" : value;
+    textarea.addEventListener("input", function () { updateSelected(key, parseValue(key, textarea.value)); });
+    wrap.appendChild(textarea);
+    if (hint) wrap.appendChild(hintNode(hint));
+    return wrap;
+  }
+
+  function selectField(label, key, value, options) {
+    var wrap = document.createElement("div");
+    wrap.className = "admin-field";
+    wrap.innerHTML = "<label>" + escapeHtml(label) + "</label>";
+    var select = document.createElement("select");
+    options.forEach(function (pair) {
+      var option = document.createElement("option");
+      option.value = pair[0];
+      option.textContent = pair[1];
+      if (pair[0] === value) option.selected = true;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () { updateSelected(key, select.value); });
+    wrap.appendChild(select);
+    return wrap;
+  }
+
+  function toggleField(label, key, value) {
+    var labelNode = document.createElement("label");
+    labelNode.className = "admin-toggle";
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = !!value;
+    input.addEventListener("change", function () { updateSelected(key, input.checked); });
+    labelNode.appendChild(input);
+    labelNode.appendChild(document.createTextNode(label));
+    return labelNode;
+  }
+
+  function infoBox(title, text) {
+    var box = document.createElement("div");
+    box.className = "admin-help";
+    box.innerHTML = "<strong>" + escapeHtml(title) + ":</strong> " + escapeHtml(text);
+    return box;
+  }
+
+  function hintNode(text) {
+    var small = document.createElement("small");
+    small.textContent = text;
+    return small;
+  }
+
+  function button(label, onClick) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "admin-btn";
+    btn.textContent = label;
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function updateSelected(key, value) {
+    var block = getSelectedBlock();
+    if (!block) return;
+    if (key === "id") {
+      var clean = slugify(value || block.id);
+      if (!clean) return;
+      block.id = clean;
+      selectedId = clean;
+    } else {
+      block[key] = value;
+    }
+    savePreview(false);
+    renderBlockList();
+    refreshPreview();
+  }
+
+  function parseValue(key, value) {
+    if (key === "desktopHeight" || key === "mobileHeight") return Number(value || 0);
+    if (key === "products") return normalizeSkus(value);
+    if (key === "badges" || key === "items") {
+      var block = getSelectedBlock();
+      if (block && (block.type === "categories" || block.type === "splitBanners")) {
+        try { return JSON.parse(value); } catch (error) { return block[key] || []; }
+      }
+      return String(value || "").split("\n").map(function (line) { return line.trim(); }).filter(Boolean);
+    }
+    return value;
+  }
+
+  function addBlock(type) {
+    var id = type + "-" + Date.now().toString().slice(-5);
+    var block = createBlock(type, id);
+    config.blocks.push(block);
+    selectedId = block.id;
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+    notify("Bloque agregado.");
+  }
+
+  function createBlock(type, id) {
+    if (type === "carousel") return { id: id, type: "carousel", enabled: true, title: "Nuevo carrusel", subtitle: "Descripción breve del carrusel.", products: "" };
+    if (type === "banner") return { id: id, type: "banner", enabled: true, title: "Nuevo banner", imageDesktop: "assets/banner-agendas-desktop.svg", imageMobile: "assets/banner-agendas-mobile.svg", alt: "Banner", url: "#", desktopHeight: 360, mobileHeight: 520, imageFit: "cover", imagePosition: "center" };
+    if (type === "splitBanners") return { id: id, type: "splitBanners", enabled: true, title: "Dos banners", desktopHeight: 330, mobileHeight: 430, banners: [{ title: "Banner 1", imageDesktop: "assets/banner-utiles-desktop.svg", imageMobile: "assets/banner-utiles-mobile.svg", alt: "Banner 1", url: "#", imageFit: "cover", imagePosition: "center" }, { title: "Banner 2", imageDesktop: "assets/banner-tech-desktop.svg", imageMobile: "assets/banner-tech-mobile.svg", alt: "Banner 2", url: "#", imageFit: "cover", imagePosition: "center" }] };
+    if (type === "checklist") return { id: id, type: "checklist", enabled: true, title: "Checklist de regreso a clases", subtitle: "Lista editable para ayudar al cliente a revisar sus compras.", mode: "auto", items: [] };
+    if (type === "categories") return { id: id, type: "categories", enabled: true, title: "Compra por categoría", subtitle: "Accesos rápidos a secciones principales.", items: [{ title: "Agendas", text: "Planeación", icon: "📘", url: "#" }, { title: "Mochilas", text: "Escolares", icon: "🎒", url: "#" }] };
+    return { id: id, type: "cta", enabled: true, title: "Llamado a la acción", text: "Texto para cerrar la landing.", buttonLabel: "Ver más", buttonUrl: "#" };
+  }
+
+  function moveSelected(direction) {
+    var index = config.blocks.findIndex(function (block) { return block.id === selectedId; });
+    var next = index + direction;
+    if (index < 0 || next < 0 || next >= config.blocks.length) return;
+    var item = config.blocks.splice(index, 1)[0];
+    config.blocks.splice(next, 0, item);
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+  }
+
+  function moveBlockBefore(sourceId, targetId) {
+    var sourceIndex = config.blocks.findIndex(function (block) { return block.id === sourceId; });
+    var targetIndex = config.blocks.findIndex(function (block) { return block.id === targetId; });
+    if (sourceIndex < 0 || targetIndex < 0) return;
+    var item = config.blocks.splice(sourceIndex, 1)[0];
+    var nextIndex = config.blocks.findIndex(function (block) { return block.id === targetId; });
+    config.blocks.splice(nextIndex, 0, item);
+    selectedId = sourceId;
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+  }
+
+  function duplicateBlock(id) {
+    var block = getBlock(id);
+    if (!block) return;
+    var copy = clone(block);
+    copy.id = slugify(block.id + "-copia-" + Date.now().toString().slice(-4));
+    copy.locked = false;
+    var index = config.blocks.findIndex(function (candidate) { return candidate.id === id; });
+    config.blocks.splice(index + 1, 0, copy);
+    selectedId = copy.id;
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+    notify("Bloque duplicado.");
+  }
+
+  function deleteBlock(id) {
+    var block = getBlock(id);
+    if (!block || block.locked) return;
+    if (!confirm("¿Eliminar este bloque?")) return;
+    config.blocks = config.blocks.filter(function (candidate) { return candidate.id !== id; });
+    selectedId = config.blocks[0] ? config.blocks[0].id : null;
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+    notify("Bloque eliminado.");
+  }
+
+  function resetConfig() {
+    if (!confirm("¿Restaurar el diseño base? Se perderán cambios guardados en este navegador.")) return;
+    config = clone(DEFAULT_CONFIG);
+    selectedId = config.blocks[0] ? config.blocks[0].id : null;
+    savePreview(false);
+    renderAll();
+    refreshPreview();
+    notify("Diseño base restaurado.");
+  }
+
+  function exportConfigFile() {
+    var blob = new Blob([formatConfig(config)], { type: "application/javascript;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "landing-config.js";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    notify("Archivo exportado.");
+  }
+
+  async function copyConfig() {
+    try {
+      await navigator.clipboard.writeText(formatConfig(config));
+      notify("Configuración copiada.");
+    } catch (error) {
+      notify("No se pudo copiar. Usa Exportar.");
+    }
+  }
+
+  async function connectFile() {
+    if (!("showOpenFilePicker" in window)) {
+      notify("Tu navegador no permite conectar archivos. Usa Exportar.");
+      return;
+    }
+    try {
+      var handles = await window.showOpenFilePicker({
+        multiple: false,
+        types: [{ description: "landing-config.js", accept: { "application/javascript": [".js"], "text/javascript": [".js"] } }]
+      });
+      connectedFileHandle = handles[0];
+      notify("Archivo conectado. Ahora puedes usar Guardar directo.");
+    } catch (error) {
+      if (error.name !== "AbortError") notify("No se pudo conectar: " + error.message);
+    }
+  }
+
+  async function saveConnectedFile() {
+    if (!connectedFileHandle) {
+      notify("Primero conecta el landing-config.js público.");
+      return;
+    }
+    try {
+      var writable = await connectedFileHandle.createWritable();
+      await writable.write(formatConfig(config));
+      await writable.close();
+      notify("landing-config.js actualizado directamente.");
+    } catch (error) {
+      notify("No se pudo guardar directo: " + error.message);
+    }
+  }
+
+  function importConfigFile(event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        config = parseImportedConfig(String(reader.result || ""));
+        selectedId = config.blocks && config.blocks[0] ? config.blocks[0].id : null;
+        savePreview(false);
+        renderAll();
+        refreshPreview();
+        notify("Configuración importada.");
+      } catch (error) {
+        notify("Archivo inválido: " + error.message);
+      } finally {
+        event.target.value = "";
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function parseImportedConfig(text) {
+    var trimmed = text.trim();
+    if (trimmed[0] === "{") return JSON.parse(trimmed);
+    var match = trimmed.match(/window\.LANDING_PAGE_CONFIG\s*=\s*([\s\S]*?);?\s*$/);
+    if (!match) throw new Error("No encontré window.LANDING_PAGE_CONFIG.");
+    return Function("return (" + match[1] + ");")();
+  }
+
+  function formatConfig(data) {
+    var output = clone(data);
+    output.meta = output.meta || {};
+    output.meta.updatedAt = new Date().toISOString().slice(0, 10);
+    return "/*\n  Archivo generado por el administrador de landing.\n  Reemplaza este archivo en la carpeta pública para actualizar la landing.\n*/\nwindow.LANDING_PAGE_CONFIG = " + JSON.stringify(output, null, 2) + ";\n";
+  }
+
+  function getSelectedBlock() { return getBlock(selectedId); }
+  function getBlock(id) { return (config.blocks || []).find(function (block) { return block.id === id; }); }
+
+  function labelForType(type) {
+    return ({ hero: "Hero / banner principal", categories: "Categorías", banner: "Banner", splitBanners: "Dos banners", carousel: "Carrusel de productos", checklist: "Checklist", cta: "CTA final" })[type] || type;
+  }
+
+  function normalizeSkus(value) {
+    return String(value || "").split(/[\s,;]+/).map(function (item) { return item.trim(); }).filter(Boolean).join(",");
+  }
+
+  function slugify(value) {
+    return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+
+  function setDeep(obj, path, value) {
+    var target = obj;
+    for (var i = 0; i < path.length - 1; i++) target = target[path[i]];
+    target[path[path.length - 1]] = value;
+  }
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char];
+    });
+  }
+
+  function notify(message) {
+    els.toast.textContent = message;
+    els.toast.classList.add("is-visible");
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(function () { els.toast.classList.remove("is-visible"); }, 2600);
+  }
+})();
+
+  </script>
+</body>
+</html>
